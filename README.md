@@ -1,162 +1,105 @@
-# HTML File Parser and Database Search Tool
+# Local File Indexing and Search Engine
 
-## Overview
-This project is a Python tool that parses HTML files, extracts their text content, stores the data in a MySQL database, and allows users to search files by their filename or content.
+An academic Python/MySQL project by Amir Nasr Esfahani for collecting local file metadata and searching file names and HTML text.
 
-It is useful for indexing and searching large collections of HTML documents.
+## Project at a glance
 
----
+The project demonstrates a simple workflow:
 
-## Features
-- Parse HTML files and extract text content
-- Store extracted data in a MySQL database
-- Search files by filename
-- Search inside file content
-- Highlight search results
-- Clean terminal output using the **rich** library
+1. Walk through a local directory and its subdirectories.
+2. Collect each file's name, path, extension, size and modification time.
+3. Extract text from HTML with BeautifulSoup; read plain text from `.txt`, `.log` and `.csv` files.
+4. Store the collected data in a MySQL table.
+5. Search file names and HTML contents, then display matching files in a Rich terminal table.
 
----
+## Source files
 
-## Project Structure
+The original Python functions are stored in files without a `.py` extension:
 
-~~~
-project/
-│
-├── main.py
-├── README.md
-└── requirements.txt
-~~~
+| File | Contents |
+| --- | --- |
+| [Loading DB Code](Loading%20DB%20Code) | `insert_files_into_table(directory, connection)`: directory traversal, text extraction and database inserts |
+| [Search Engine Code](Search%20Engine%20Code) | `search_word_in_directory(connection, target_word)`: matching and terminal results |
+| [DB Schema.sql](DB%20Schema.sql) | MySQL schema for database `search1` and table `all_files` |
+| [Directory List](Directory%20List) | Example directory listing from the original development environment |
+| `Only FN.png`, `Only HTML.png`, `FN & HTML.png`, `Non Exist.png` | Screenshots of example searches |
 
----
+Start with the two source files above to review the implementation.
 
-## Requirements
+## Implementation details
 
-- Python 3.6 or higher
-- MySQL Server
+### Loading files
 
-### Python Packages
+The loader uses `os.walk` to visit nested directories. For HTML files, it calls `BeautifulSoup(html_content, "html.parser").get_text()`. It also reads UTF-8 text from TXT, LOG and CSV files. Other file types keep their metadata and a placeholder in the content column.
 
-- mysql-connector-python  
-- lxml  
-- rich  
+Rows are inserted into `all_files` with parameterized SQL values. The connection is committed after loading.
 
----
+**Reload behavior:** the current loader begins with `TRUNCATE TABLE all_files`. It replaces the indexed collection rather than adding to an existing index. Use a dedicated development database.
 
-## Installation
+### Searching
 
-Clone the repository:
+The search function fetches rows from `all_files` and performs case-insensitive substring matching in Python. A row matches if the query occurs in its file name or in its HTML text.
+
+HTML occurrence counts use `str.count`: they are substring counts, rather than tokenized whole-word counts. TXT, LOG and CSV text is stored by the loader but is not searched by the current search function.
+
+Results include the file name, full path, type, size, modification time and HTML occurrence count, displayed using Rich.
+
+## Environment and setup
+
+The schema was exported from MySQL 8.0.37. The Python code uses:
+
+- `mysql-connector-python` for database access
+- `beautifulsoup4` for HTML text extraction
+- `rich` for terminal output
+- Python standard-library modules `os` and `datetime`
+
+Clone the repository and install dependencies in your own virtual environment:
 
 ~~~bash
 git clone https://github.com/amirnasresfahani01/local-file-indexing-and-search-engine.git
-cd Local-File-Indexing-and-Search-Engine
+cd local-file-indexing-and-search-engine
+python -m pip install mysql-connector-python beautifulsoup4 rich
 ~~~
 
-Install dependencies:
+The repository contains function excerpts and a schema, rather than a complete command-line application. There is currently no `main.py` or `requirements.txt`, so `python main.py` is not an available run command.
 
-~~~bash
-pip install mysql-connector-python lxml rich
-~~~
+To assemble a local demonstration:
 
----
-
-## Database Setup
-
-Create a table named **wiki** in MySQL:
-
-~~~sql
-CREATE TABLE wiki (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    filename VARCHAR(255),
-    file_size BIGINT,
-    full_path TEXT,
-    last_modified DATETIME,
-    content LONGTEXT
-);
-~~~
-
----
-
-## Database Configuration
-
-Update the database connection settings in the script:
+1. Review `DB Schema.sql` and import it into a dedicated MySQL development environment. The supplied dump creates/selects `search1` and drops/recreates `all_files`.
+2. Put the two Python functions into a local Python module.
+3. Add the imports used by those functions:
 
 ~~~python
-connection = mysql.connector.connect(
-    host="127.0.0.1",
-    user="root",
-    password="",
-    database=""
-)
+import os
+from datetime import datetime
+
+import mysql.connector
+from bs4 import BeautifulSoup
+from rich.console import Console
+from rich.table import Table
 ~~~
 
----
+4. Supply the missing `highlight_text(text, query)` helper called by the search function. To review matching without highlighting, a local helper can simply return `text`.
+5. Create a MySQL connection to `search1` using your own local credentials.
+6. Call `insert_files_into_table(directory, connection)` on a small test directory, then `search_word_in_directory(connection, target_word)`.
+7. Close the connection when finished.
 
-## Usage
+Do not commit database credentials or personal documents used for testing.
 
-### Insert Data into Database
+## Current scope and next steps
 
-Parse HTML files from a directory and insert them into the database:
+This is a learning project. The checked-in excerpts do not include a complete runner, the highlighting helper or automated tests. A fresh end-to-end execution has not been verified from the repository as it stands.
 
-~~~python
-directory_path = r'D:\DCRB with index'
-parse_and_insert_data(directory_path)
-~~~
+Useful next improvements include:
 
-This will parse HTML files, extract their text content, and store them in the **wiki** table.
-
----
-
-### Run the Search Tool
-
-~~~bash
-python main.py
-~~~
-
----
-
-## Search Interface
-
-- Enter a search term to find files by **filename** or **content**
-- Type **exit** to quit the tool
-
-Example:
-
-~~~
-Enter search term: machine learning
-~~~
-
----
-
-## Functions
-
-**parse_html_file(file_path)**  
-Extracts text content from an HTML file.
-
-**create_indexes(connection)**  
-Creates indexes in the database for faster search.
-
-**parse_directory(directory_path, connection)**  
-Parses HTML files in a directory and inserts them into the database.
-
-**parse_and_insert_data(directory_path)**  
-Handles the full parsing and insertion process.
-
-**search_files_in_database(search_query, connection)**  
-Searches the database for files matching the search query.
-
-**display_search_results(search_query, filename_results, content_results)**  
-Displays search results in a formatted table.
-
-**highlight_search_query(text, query)**  
-Highlights the searched keywords in the results.
-
----
+- Package the functions into runnable Python modules with a small CLI.
+- Add tests for file-name matching, HTML matches, no matches and unreadable files.
+- Reject empty search queries explicitly.
+- Handle nullable database fields and close cursors reliably.
+- Add incremental indexing instead of replacing the whole table.
+- Evaluate SQL-side filtering or full-text search for larger collections.
 
 ## Contact
 
-Email: amir.mza44@gmail.com  
-
-LinkedIn:  
-https://www.linkedin.com/in/amir-nasr-esfahani-584b90142
-
----
+Amir Nasr Esfahani  
+Email: [amir.mza66@gmail.com](mailto:amir.mza66@gmail.com)
