@@ -1,5 +1,7 @@
 # Local File Indexing and Search Engine
 
+[![Automated checks](https://github.com/amirnasresfahani01/local-file-indexing-and-search-engine/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/amirnasresfahani01/local-file-indexing-and-search-engine/actions/workflows/tests.yml)
+
 A Python command-line prototype for local file-name and HTML-text search, with a standalone SQLite implementation and historical MySQL examples.
 
 
