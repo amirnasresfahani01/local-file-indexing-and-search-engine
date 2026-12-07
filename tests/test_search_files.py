@@ -21,3 +21,16 @@ class SearchTests(unittest.TestCase):
             (root / "notes.html").write_text("<p>50% complete</p>", encoding="utf-8")
             self.assertEqual(list(search(root, "%", 10)), ["notes.html"])
             self.assertEqual(list(search(root, "' OR 1=1", 10)), [])
+
+    def test_invalid_api_arguments(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path, query, limit in [(root, " ", 10), (root, "x", 0), (root, "x", -1), (root / "missing", "x", 10)]:
+                with self.subTest(path=path, query=query, limit=limit):
+                    with self.assertRaises(ValueError):
+                        list(search(path, query, limit))
+
+    def test_string_path_and_trimmed_query(self):
+        with TemporaryDirectory() as directory:
+            (Path(directory) / "invoice.txt").write_text("", encoding="utf-8")
+            self.assertEqual(list(search(directory, " invoice ", 1)), ["invoice.txt"])
