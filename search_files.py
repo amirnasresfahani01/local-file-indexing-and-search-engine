@@ -31,6 +31,10 @@ def html_text(path):
 
 
 def search(root, query, limit):
+    root = Path(root)
+    query = query.strip()
+    if not root.is_dir() or not query or limit < 1:
+        raise ValueError("Provide a directory, a nonblank query, and a positive limit")
     def entries():
         for directory, subdirectories, filenames in os.walk(root, followlinks=False):
             subdirectories[:] = [
