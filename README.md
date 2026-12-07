@@ -1,6 +1,6 @@
 # Local File Indexing and Search Engine
 
-A Python and MySQL tool for indexing local file metadata and searching file names and HTML text from the terminal.
+A Python command-line prototype for local file-name and HTML-text search, with a standalone SQLite implementation and historical MySQL examples.
 
 
 ## Run the standalone search
@@ -78,7 +78,7 @@ cd local-file-indexing-and-search-engine
 python -m pip install mysql-connector-python beautifulsoup4 rich
 ~~~
 
-The repository contains function excerpts and a schema, rather than a complete command-line application. There is currently no bundled MySQL command-line entry point. Use the standalone command above for a demonstration without MySQL.
+The historical MySQL implementation contains function excerpts and a schema, rather than a complete MySQL command-line application. There is currently no bundled MySQL command-line entry point. Use the standalone command above for a demonstration without MySQL.
 
 To assemble a local demonstration:
 
