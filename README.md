@@ -21,6 +21,12 @@ is documented separately below.
 
 Run the synthetic tests with `python -B -m unittest discover -s tests -v`.
 
+## Measured search performance
+
+![Synthetic search benchmark](assets/search-benchmark.svg)
+
+[Measured benchmark report](docs/measured-benchmark.md) · [Reproduction method](docs/benchmark.md)
+
 ## Project at a glance
 
 The project demonstrates a simple workflow:
