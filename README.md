@@ -13,7 +13,7 @@ python search_files.py ./sample-files "invoice" --limit 10
 
 Supply a directory you want to search. This standard-library command builds an
 in-memory SQLite index of file names and text from UTF-8 HTML files up to 1 MiB.
-It prints relative paths, sorts matches deterministically, skips file symlinks,
+It prints relative paths, sorts matches deterministically, skips file symlinks and directory junctions,
 and writes no database or file contents to disk. The historical MySQL example
 is documented separately below.
 
@@ -103,18 +103,12 @@ from rich.table import Table
 
 Do not commit database credentials or personal documents used for testing.
 
-## Current scope and next steps
+## Current scope
 
-This is a learning project. The checked-in excerpts do not include a complete runner, the highlighting helper or automated tests. A fresh end-to-end execution has not been verified from the repository as it stands.
-
-Useful next improvements include:
-
-- Package the functions into runnable Python modules with a small CLI.
-- Add tests for file-name matching, HTML matches, no matches and unreadable files.
-- Reject empty search queries explicitly.
-- Handle nullable database fields and close cursors reliably.
-- Add incremental indexing instead of replacing the whole table.
-- Evaluate SQL-side filtering or full-text search for larger collections.
+The standalone SQLite command and its synthetic tests run without MySQL.
+The historical MySQL excerpts need a caller and the original highlighting
+helper to reproduce the screenshot workflow. Incremental indexing and
+full-text search are possible extensions for larger collections.
 
 ## Contact
 
