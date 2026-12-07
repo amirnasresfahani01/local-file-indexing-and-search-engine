@@ -1,6 +1,6 @@
 # Local File Indexing and Search Engine
 
-An academic Python/MySQL project by Amir Nasr Esfahani for collecting local file metadata and searching file names and HTML text.
+A Python and MySQL tool for indexing local file metadata and searching file names and HTML text from the terminal.
 
 ## Project at a glance
 
