@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software by repository URL and the exact commit used."
+title: "Local File Indexing and Search Engine"
+authors:
+  - family-names: "Nasr Esfahani"
+    given-names: "Amir"
+type: software
+repository-code: "https://github.com/amirnasresfahani01/local-file-indexing-and-search-engine"
+url: "https://github.com/amirnasresfahani01/local-file-indexing-and-search-engine"
