@@ -27,9 +27,9 @@ Run the synthetic tests with `python -B -m unittest discover -s tests -v`.
 
 [Measured benchmark report](docs/measured-benchmark.md) · [Reproduction method](docs/benchmark.md)
 
-## Project at a glance
+## Historical MySQL workflow
 
-The project demonstrates a simple workflow:
+The original MySQL example demonstrates the following workflow. It is separate from the current standalone SQLite command above:
 
 1. Walk through a local directory and its subdirectories.
 2. Collect each file's name, path, extension, size and modification time.
@@ -37,7 +37,7 @@ The project demonstrates a simple workflow:
 4. Store the collected data in a MySQL table.
 5. Search file names and HTML contents, then display matching files in a Rich terminal table.
 
-## Source files
+## Historical source files
 
 The original Python functions are stored in files without a `.py` extension:
 
@@ -49,7 +49,7 @@ The original Python functions are stored in files without a `.py` extension:
 | [Directory List](Directory%20List) | Example directory listing from the original development environment |
 | `Only FN.png`, `Only HTML.png`, `FN & HTML.png`, `Non Exist.png` | Screenshots of example searches |
 
-Start with the two source files above to review the implementation.
+Review the two source files above for the historical MySQL implementation. For the current standalone implementation, start with [`search_files.py`](search_files.py) and the [benchmark methodology](docs/benchmark.md).
 
 ## Implementation details
 
@@ -69,7 +69,7 @@ HTML occurrence counts use `str.count`: they are substring counts, rather than t
 
 Results include the file name, full path, type, size, modification time and HTML occurrence count, displayed using Rich.
 
-## Environment and setup
+## Historical MySQL environment and setup
 
 The schema was exported from MySQL 8.0.37. The Python code uses:
 
