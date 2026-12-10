@@ -121,4 +121,4 @@ full-text search are possible extensions for larger collections.
 ## Contact
 
 Amir Nasr Esfahani  
-Email: [amir.mza66@gmail.com](mailto:amir.mza66@gmail.com)
+Professional profile: [LinkedIn](https://www.linkedin.com/in/amirnasresfahani/)
