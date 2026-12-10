@@ -1,8 +1,9 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
-from search_files import search
+from search_files import MAX_HTML_BYTES, search
 
 
 class SearchTests(unittest.TestCase):
@@ -34,3 +35,59 @@ class SearchTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             (Path(directory) / "invoice.txt").write_text("", encoding="utf-8")
             self.assertEqual(list(search(directory, " invoice ", 1)), ["invoice.txt"])
+
+    def test_nested_paths_and_deterministic_limit(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("z", "a"):
+                (root / name).mkdir()
+                (root / name / "invoice.html").write_text("<p>invoice</p>", encoding="utf-8")
+            self.assertEqual(list(search(root, "invoice", 10)),
+                             ["a/invoice.html", "z/invoice.html"])
+            self.assertEqual(list(search(root, "invoice", 1)), ["a/invoice.html"])
+
+    def test_unicode_casefold_and_html_entities(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "Straße.txt").write_text("", encoding="utf-8")
+            (root / "entity.HTML").write_text("<p>Caf&eacute; &amp; tea</p>", encoding="utf-8")
+            self.assertEqual(list(search(root, "STRASSE", 10)), ["Straße.txt"])
+            self.assertEqual(list(search(root, "CAFÉ & TEA", 10)), ["entity.HTML"])
+
+    def test_html_size_boundary(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            marker = b"<p>needle</p>"
+            content = marker + b" " * (MAX_HTML_BYTES - len(marker))
+            (root / "at-limit.html").write_bytes(content)
+            (root / "over-limit.html").write_bytes(content + b" ")
+            self.assertEqual(list(search(root, "needle", 10)), ["at-limit.html"])
+            self.assertEqual(list(search(root, "over-limit", 10)), ["over-limit.html"])
+
+    def test_invalid_utf8_does_not_abort_search(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "damaged.html").write_bytes(b"<p>needle\xff</p>")
+            self.assertEqual(list(search(root, "needle", 10)), ["damaged.html"])
+
+    def test_unreadable_html_preserves_filename_match(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "needle.html").write_text("<p>hidden</p>", encoding="utf-8")
+            with patch("search_files.html_text", side_effect=PermissionError("fixture")):
+                self.assertEqual(list(search(root, "needle", 10)), ["needle.html"])
+                self.assertEqual(list(search(root, "hidden", 10)), [])
+
+    def test_symlinks_do_not_index_outside_files(self):
+        with TemporaryDirectory() as directory, TemporaryDirectory() as external:
+            root = Path(directory)
+            outside = Path(external)
+            target = outside / "needle.html"
+            target.write_text("<p>needle</p>", encoding="utf-8")
+            try:
+                (root / "needle-link.html").symlink_to(target)
+                (root / "linked-directory").symlink_to(outside, target_is_directory=True)
+            except (OSError, NotImplementedError) as exc:
+                self.skipTest("Symlinks unavailable in this environment: " + str(exc))
+            (root / "local.html").write_text("<p>needle</p>", encoding="utf-8")
+            self.assertEqual(list(search(root, "needle", 10)), ["local.html"])
