@@ -1,6 +1,6 @@
 # Local File Indexing and Search Engine
 
-[Download the PDF](docs/project-report.pdf) · [Interactive report](docs/dashboard.html) (download and open locally)
+[Portfolio](https://amirnasresfahani01.github.io/amirnasresfahani01/) · [Interactive report](https://amirnasresfahani01.github.io/amirnasresfahani01/report-3.html) · [Download PDF](docs/project-report.pdf)
 
 [![Automated checks](https://github.com/amirnasresfahani01/local-file-indexing-and-search-engine/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/amirnasresfahani01/local-file-indexing-and-search-engine/actions/workflows/tests.yml)
 
