@@ -5,6 +5,12 @@
 A Python command-line prototype for local file-name and HTML-text search, with a standalone SQLite implementation and historical MySQL examples.
 
 
+[Run locally](#run-the-standalone-search) · [Benchmark data](docs/search-benchmark.json) · [Measurement method](docs/benchmark.md)
+
+[![1,000 generated HTML files   •   Median elapsed time across three runs. Ubuntu 127.25 ms, Windows 406.28 ms](assets/results-summary.svg)](docs/measured-benchmark.md)
+
+Both environments returned the expected paths. The runners differed in hardware, Python and SQLite versions, so the timing gap cannot be attributed to the operating system alone.
+
 ## Run the standalone search
 
 Use Python 3.12 from the repository root:
@@ -15,6 +21,7 @@ python search_files.py ./sample-files "invoice" --limit 10
 
 Supply a directory you want to search. This standard-library command builds an
 in-memory SQLite index of file names and text from UTF-8 HTML files up to 1 MiB.
+It skips script and style contents. It does not evaluate CSS visibility or run JavaScript.
 It prints relative paths, sorts matches deterministically, skips file symlinks and directory junctions,
 and writes no database or file contents to disk. The historical MySQL example
 is documented separately below.
