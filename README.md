@@ -1,5 +1,7 @@
 # Local File Indexing and Search Engine
 
+[Download the PDF](docs/project-report.pdf) · [Interactive report](docs/dashboard.html) (download and open locally)
+
 [![Automated checks](https://github.com/amirnasresfahani01/local-file-indexing-and-search-engine/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/amirnasresfahani01/local-file-indexing-and-search-engine/actions/workflows/tests.yml)
 
 A Python command-line prototype for local file-name and HTML-text search, with a standalone SQLite implementation and historical MySQL examples.
@@ -10,6 +12,10 @@ A Python command-line prototype for local file-name and HTML-text search, with a
 [![1,000 generated HTML files   •   Median elapsed time across three runs. Ubuntu 127.25 ms, Windows 406.28 ms](assets/results-summary.svg)](docs/measured-benchmark.md)
 
 Both environments returned the expected paths. The runners differed in hardware, Python and SQLite versions, so the timing gap cannot be attributed to the operating system alone.
+
+## Ranked search and desktop mode
+
+Run `python ranked_search.py` for the Tk desktop window or `python ranked_search.py . "annual report"` for the top 20 results. SQLite FTS5 requires all query terms and gives filenames six times the body weight in BM25. The index lives in memory for one query. Python 3.12 with FTS5 is required, plus Tk for desktop mode. The measurements above cover the original literal search only.
 
 ## Run the standalone search
 
