@@ -7,6 +7,14 @@ from search_files import MAX_HTML_BYTES, search
 
 
 class SearchTests(unittest.TestCase):
+    def test_ignore_script_and_style_but_keep_adjacent_text(self):
+        with TemporaryDirectory() as directory:
+            page = Path(directory) / "page.html"
+            page.write_text("<STYLE>.hiddenrule{}</STYLE><script>hiddenvar</script>Visible",
+                            encoding="utf-8")
+            self.assertEqual(list(search(directory, "hidden", 10)), [])
+            self.assertEqual(list(search(directory, "visible", 10)), ["page.html"])
+
     def test_name_and_html_text_search(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
