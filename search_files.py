@@ -14,7 +14,8 @@ class HTMLText(HTMLParser):
         self.parts = []
 
     def handle_data(self, data):
-        self.parts.append(data)
+        if not self.cdata_elem:
+            self.parts.append(data)
 
 
 def html_text(path):

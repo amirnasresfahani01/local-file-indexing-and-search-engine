@@ -15,6 +15,7 @@ python search_files.py ./sample-files "invoice" --limit 10
 
 Supply a directory you want to search. This standard-library command builds an
 in-memory SQLite index of file names and text from UTF-8 HTML files up to 1 MiB.
+It skips script and style contents. It does not evaluate CSS visibility or run JavaScript.
 It prints relative paths, sorts matches deterministically, skips file symlinks and directory junctions,
 and writes no database or file contents to disk. The historical MySQL example
 is documented separately below.
