@@ -21,8 +21,7 @@ The original Python functions are stored in files without a `.py` extension:
 | [Loading DB Code](../Loading%20DB%20Code) | `insert_files_into_table(directory, connection)`: directory traversal, text extraction and database inserts |
 | [Search Engine Code](../Search%20Engine%20Code) | `search_word_in_directory(connection, target_word)`: matching and terminal results |
 | [DB Schema.sql](../DB%20Schema.sql) | MySQL schema for database `search1` and table `all_files` |
-| [Directory List](../Directory%20List) | Example directory listing from the original development environment |
-| `Only FN.png`, `Only HTML.png`, `FN & HTML.png`, `Non Exist.png` | Screenshots of example searches |
+| `Only FN.png`, `FN & HTML.png`, `Non Exist.png` | Screenshots of example searches |
 
 Review the two source files above for the historical MySQL implementation. For the current standalone implementation, start with [`search_files.py`](../search_files.py) and the [benchmark methodology](benchmark.md).
 
