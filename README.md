@@ -54,3 +54,5 @@ a possible extension for larger collections.
 
 Amir Nasr Esfahani  
 Professional profile: [LinkedIn](https://www.linkedin.com/in/amirnasresfahani/)
+
+Code licence: [MIT](LICENSE).
