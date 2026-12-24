@@ -46,8 +46,8 @@ The project began as a MySQL-backed search tool. The [original source, schema an
 ## Current scope
 
 The standalone SQLite command and its synthetic tests run without MySQL.
-The historical MySQL excerpts need a caller and the original highlighting
-helper to reproduce the screenshot workflow. Incremental indexing is
+The original MySQL functions are in `legacy/mysql_version/` and need your own
+MySQL server and a short calling script. Incremental indexing is
 a possible extension for larger collections.
 
 ## Contact

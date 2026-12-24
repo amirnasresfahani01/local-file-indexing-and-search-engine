@@ -14,14 +14,14 @@ The original MySQL example demonstrates the following workflow. It is separate f
 
 ## Historical source files
 
-The original Python functions are stored in files without a `.py` extension:
+The original functions, schema and screenshots are in [`legacy/mysql_version/`](../legacy/mysql_version/). Imports and a placeholder `highlight_text` helper were added in December 2026; the function bodies are unchanged:
 
 | File | Contents |
 | --- | --- |
-| [Loading DB Code](../Loading%20DB%20Code) | `insert_files_into_table(directory, connection)`: directory traversal, text extraction and database inserts |
-| [Search Engine Code](../Search%20Engine%20Code) | `search_word_in_directory(connection, target_word)`: matching and terminal results |
-| [DB Schema.sql](../DB%20Schema.sql) | MySQL schema for database `search1` and table `all_files` |
-| `Only FN.png`, `FN & HTML.png`, `Non Exist.png` | Screenshots of example searches |
+| [`load_files.py`](../legacy/mysql_version/load_files.py) | `insert_files_into_table(directory, connection)`: directory traversal, text extraction and database inserts |
+| [`search_index.py`](../legacy/mysql_version/search_index.py) | `search_word_in_directory(connection, target_word)`: matching and terminal results |
+| [`schema.sql`](../legacy/mysql_version/schema.sql) | MySQL schema for database `search1` and table `all_files` |
+| [`screenshots/`](../legacy/mysql_version/screenshots/) | Screenshots of example searches |
 
 Review the two source files above for the historical MySQL implementation. For the current standalone implementation, start with [`search_files.py`](../search_files.py) and the [benchmark methodology](benchmark.md).
 
@@ -64,23 +64,12 @@ The historical MySQL implementation contains function excerpts and a schema, rat
 
 To assemble a local demonstration:
 
-1. Review `DB Schema.sql` and import it into a dedicated MySQL development environment. The supplied dump creates/selects `search1` and drops/recreates `all_files`.
-2. Put the two Python functions into a local Python module.
-3. Add the imports used by those functions:
+1. Review `legacy/mysql_version/schema.sql` and import it into a dedicated MySQL development environment. The dump creates and selects `search1` and drops and recreates `all_files`.
+2. From `legacy/mysql_version/`, import `insert_files_into_table` from `load_files` and `search_word_in_directory` from `search_index`.
+3. Create a MySQL connection to `search1` using your own local credentials.
+4. Call `insert_files_into_table(directory, connection)` on a small test directory, then `search_word_in_directory(connection, target_word)`.
+5. Close the connection when finished.
 
-~~~python
-import os
-from datetime import datetime
-
-import mysql.connector
-from bs4 import BeautifulSoup
-from rich.console import Console
-from rich.table import Table
-~~~
-
-4. Supply the missing `highlight_text(text, query)` helper called by the search function. To review matching without highlighting, a local helper can simply return `text`.
-5. Create a MySQL connection to `search1` using your own local credentials.
-6. Call `insert_files_into_table(directory, connection)` on a small test directory, then `search_word_in_directory(connection, target_word)`.
-7. Close the connection when finished.
+The original `highlight_text` helper was not kept. The placeholder returns the file name unchanged, so matches are listed without highlighting.
 
 Do not commit database credentials or personal documents used for testing.

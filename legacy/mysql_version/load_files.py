@@ -1,3 +1,11 @@
+"""Original MySQL loader, kept for reference."""
+import os
+from datetime import datetime
+
+import mysql.connector
+from bs4 import BeautifulSoup
+
+
 def insert_files_into_table(directory, connection):
     try:
         cursor = connection.cursor()

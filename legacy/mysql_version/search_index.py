@@ -1,3 +1,14 @@
+"""Original MySQL search, kept for reference."""
+import mysql.connector
+from rich.console import Console
+from rich.table import Table
+
+
+def highlight_text(text, query):
+    """Stand-in for the original helper, which was not kept. Returns text unchanged."""
+    return text
+
+
 def search_word_in_directory(connection, target_word):
     try:
         cursor = connection.cursor()
